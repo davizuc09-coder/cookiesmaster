@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Cookies</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div id="telaCadastro" class="tela ativa">
+            <h2>🍪 Cadastro de Produtos</h2>
+            
+            <div class="form-grid">
+                <div class="form-col-esquerda">
+                    <label for="cadCodigo">Código:</label>
+                    <input type="text" id="cadCodigo" readonly placeholder="Gerado automaticamente">
+
+                    <label for="cadProduto">Produto:</label>
+                    <input type="text" id="cadProduto" placeholder="Ex: Cookie de Chocolate (mín. 5 letras)">
+                </div>
+
+                <div class="form-col-direita">
+                    <label>Prévia da Foto:</label>
+                    <div class="preview-box">
+                        <img id="imgPreviewCad" src="" alt="Sem foto" onerror="this.style.display='none'">
+                        <span id="textoSemFotoCad">Sem imagem</span>
+                    </div>
+                    <input type="text" id="cadFoto" placeholder="Nome img (máx 10)" maxlength="10">
+                </div>
+            </div>
+
+            <label for="cadDescricao">Descrição:</label>
+            <textarea id="cadDescricao" rows="3" placeholder="Descrição detalhada do produto"></textarea>
+
+            <label for="cadPreco">Preço (R$):</label>
+            <input type="text" id="cadPreco" placeholder="Ex: 8.50">
+
+            <div class="botoes-acao">
+                <button class="btn btn-verde" onclick="cadastrarProduto()">Cadastrar Produto</button>
+                <button class="btn btn-cinza" onclick="irParaLista()">Ir para Lista</button>
+            </div>
+        </div>
+
+        <!-- TELA 2: LISTA DE PRODUTOS (READ) -->
+        <div id="telaLista" class="tela">
+            <div class="cabecalho-lista">
+                <h2>📋 Lista de Produtos</h2>
+                <button class="btn btn-verde" onclick="irParaCadastro()">+ Novo Produto</button>
+            </div>
+            
+            <div class="tabela-responsiva">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Produto</th>
+                            <th>Descrição</th>
+                            <th>Preço</th>
+                            <th>Foto</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaCorpo">
+                        <!-- Preenchido via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TELA 3: ALTERAÇÃO DE PRODUTO (UPDATE) -->
+        <div id="telaAlterar" class="tela">
+            <h2>✏️ Alteração de Produto</h2>
+            <p class="badge-codigo"><strong>Código:</strong> <span id="altCodigoTexto"></span></p>
+
+            <div class="form-grid">
+                <div class="form-col-esquerda">
+                    <label for="altProduto">Produto:</label>
+                    <input type="text" id="altProduto">
+
+                    <label for="altPreco">Preço (R$):</label>
+                    <input type="text" id="altPreco">
+                </div>
+
+                <div class="form-col-direita">
+                    <label>Prévia da Foto:</label>
+                    <div class="preview-box">
+                        <img id="imgPreviewAlt" src="" alt="Sem foto" onerror="this.style.display='none'">
+                        <span id="textoSemFotoAlt">Sem imagem</span>
+                    </div>
+                    <input type="text" id="altFoto" maxlength="10">
+                </div>
+            </div>
+
+            <label for="altDescricao">Descrição:</label>
+            <textarea id="altDescricao" rows="3"></textarea>
+
+            <div class="botoes-acao">
+                <button class="btn btn-verde" onclick="salvarAlteracao()">Salvar Alterações</button>
+                <button class="btn btn-cinza" onclick="irParaLista()">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- TELA 4: EXCLUSÃO DE PRODUTO (DELETE) -->
+        <div id="telaExcluir" class="tela">
+            <h2>🗑️ Exclusão de Produto</h2>
+            <p class="aviso-exclusao">Tem certeza que deseja remover o item abaixo?</p>
+            
+            <div id="detalhesExcluir" class="card-detalhes"></div>
+            
+            <div class="botoes-acao">
+                <button class="btn btn-vermelho" onclick="confirmarExclusao()">Confirmar Exclusão</button>
+                <button class="btn btn-cinza" onclick="irParaLista()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
